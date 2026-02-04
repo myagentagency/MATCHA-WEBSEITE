@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 75, 94, 59; /* #4B5E3B (Zen Green) as text color */
+  --background-start-rgb: 249, 247, 242; /* #F9F7F2 (Soft Parchment) */
+  --background-end-rgb: 249, 247, 242;
+  
+  /* Palette Variables */
+  --color-zen-bg: #F9F7F2;
+  --color-zen-green: #4B5E3B;
+  --color-zen-gold: #C5A059;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-zen-gold);
+  border-radius: 20px;
+}
+
+/* Utility for the breathing loader */
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
